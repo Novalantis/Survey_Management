@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novalentis | Premium Analytics Dashboard</title>
+    <!-- Modern Frameworks via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(51, 65, 85, 0.5);
+            --accent-glow: rgba(6, 182, 212, 0.15);
+        }
+
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-hover:hover {
+            background: rgba(30, 41, 59, 0.7);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .sidebar-item-active {
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.1) 0%, transparent 100%);
+            border-left: 3px solid #06b6d4;
+            color: #06b6d4;
+        }
+
+        /* Animated Background */
+        .bg-glow {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08), transparent 40%),
+                        radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.05), transparent 30%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view-animate { animation: fadeIn 0.4s ease-out forwards; }
+        
+        /* Shimmer Effect */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/30">
+    <div class="bg-glow"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Auth Section -->
+    <div id="auth-section" class="min-h-screen flex items-center justify-center p-6">
+        <div class="w-full max-w-md glass rounded-[2rem] p-10 shadow-2xl relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            
+            <div class="relative z-10">
+                <div class="flex flex-col items-center mb-10">
+                    <div class="w-16 h-16 bg-cyan-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-cyan-500/20">
+                        <i data-lucide="shield-check" class="text-white w-10 h-10"></i>
+                    </div>
+                    <h1 class="text-3xl font-display font-bold">Novalentis</h1>
+                    <p class="text-slate-400 mt-2 font-medium">Enterprise Survey Intelligence</p>
+                </div>
+
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 ml-1">Email or Phone</label>
+                        <input type="text" name="email_or_phone" required 
+                            class="w-full glass bg-slate-900/40 rounded-2xl px-5 py-4 outline-none focus:border-cyan-500/50 transition-all font-medium"
+                            placeholder="admin@novalentis.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 ml-1">Password</label>
+                        <input type="password" name="password" required 
+                            class="w-full glass bg-slate-900/40 rounded-2xl px-5 py-4 outline-none focus:border-cyan-500/50 transition-all font-medium"
+                            placeholder="••••••••">
+                    </div>
+                    <button type="submit" 
+                        class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-4 rounded-2xl transition-all shadow-xl shadow-cyan-500/10 active:scale-[0.98]">
+                        Sign In
+                    </button>
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer text-slate-400 hover:text-slate-300">
+                            <input type="checkbox" class="rounded border-slate-700 bg-slate-800 text-cyan-500 focus:ring-cyan-500">
+                            Remember me
+                        </label>
+                        <a href="#" class="text-cyan-500 hover:text-cyan-400 font-medium">Forgot Password?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="app-section" class="hidden min-h-screen flex">
+        <!-- Sidebar -->
+        <aside class="w-72 glass border-r-0 flex flex-col fixed inset-y-0 z-50">
+            <div class="p-8 flex items-center gap-3">
+                <div class="w-10 h-10 bg-cyan-500 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i data-lucide="zap" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-display font-bold tracking-tight">Novalentis</span>
+            </div>
+
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4 px-4">Core Analytics</div>
+                <button data-view="dashboard" class="nav-item w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 transition-all group">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-semibold text-sm">Overview</span>
+                </button>
+                <button data-view="surveys" class="nav-item w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 transition-all group">
+                    <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Surveys</span>
+                </button>
+                
+                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mt-8 mb-4 px-4">Quality Control</div>
+                <button data-view="approvals" class="nav-item w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 transition-all group relative">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Approvals</span>
+                    <span id="pending-badge" class="absolute right-4 top-1/2 -translate-y-1/2 bg-amber-500/20 text-amber-500 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/20 hidden">12</span>
+                </button>
+
+                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mt-8 mb-4 px-4">System</div>
+                <button data-view="users" class="nav-item w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 transition-all group">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Users</span>
+                </button>
+                <button data-view="settings" class="nav-item w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 transition-all group">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Settings</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800/50">
+                <div class="glass bg-slate-900/40 rounded-[1.5rem] p-4 flex items-center gap-4 group cursor-pointer hover:border-slate-700 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-500 flex items-center justify-center text-xs font-bold ring-2 ring-slate-800 group-hover:ring-cyan-500/20 transition-all">
+                        SA
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-72 flex flex-col p-8 space-y-8">
+            <!-- Header Bar -->
+            <header class="flex items-center justify-between h-16">
+                <div>
+                    <h2 id="view-title" class="text-3xl font-display font-bold">Dashboard</h2>
+                    <p id="view-subtitle" class="text-slate-400 text-sm font-medium">Real-time survey performance intelligence.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+                        <input type="text" placeholder="Global search..." 
+                            class="bg-slate-900/50 border border-slate-800 rounded-2xl py-3 pl-12 pr-6 outline-none focus:border-cyan-500/30 font-medium text-sm transition-all w-64">
+                    </div>
+                    <button class="w-12 h-12 glass rounded-2xl flex items-center justify-center hover:bg-slate-800 transition-all">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                    </button>
+                    <button id="logout-btn" class="px-6 py-3 glass rounded-2xl text-sm font-bold text-rose-400 hover:bg-rose-500/10 transition-all">
+                        Sign Out
+                    </button>
+                </div>
+            </header>
+
+            <!-- View Container -->
+            <div id="view-container" class="view-animate">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="glass p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all group">
+                            <i data-lucide="file-text" class="text-cyan-400 w-8 h-8 mb-4"></i>
+                            <div class="text-3xl font-bold font-display" id="stat-total">0</div>
+                            <div class="text-slate-500 text-sm font-medium mt-1">Total Submissions</div>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem] hover:border-emerald-500/30 transition-all group">
+                            <i data-lucide="check-circle" class="text-emerald-400 w-8 h-8 mb-4"></i>
+                            <div class="text-3xl font-bold font-display" id="stat-approved">0</div>
+                            <div class="text-slate-500 text-sm font-medium mt-1">Approved Records</div>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem] hover:border-amber-500/30 transition-all group">
+                            <i data-lucide="clock" class="text-amber-400 w-8 h-8 mb-4"></i>
+                            <div class="text-3xl font-bold font-display" id="stat-pending">0</div>
+                            <div class="text-slate-500 text-sm font-medium mt-1">Pending Review</div>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem] hover:border-indigo-500/30 transition-all group">
+                            <i data-lucide="trending-up" class="text-indigo-400 w-8 h-8 mb-4"></i>
+                            <div class="text-3xl font-bold font-display" id="stat-completion">0%</div>
+                            <div class="text-slate-500 text-sm font-medium mt-1">Target Completion</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 glass p-8 rounded-[2rem]">
+                            <h3 class="text-lg font-bold mb-6">Submission Velocity</h3>
+                            <canvas id="velocity-chart" height="250"></canvas>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem]">
+                            <h3 class="text-lg font-bold mb-6">Regional Distribution</h3>
+                            <canvas id="region-chart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approval View -->
+                <div id="approvals-view" class="hidden space-y-6">
+                    <div class="overflow-x-auto rounded-[2rem] border border-slate-800">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-900/50 border-b border-slate-800">
+                                <tr class="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                                    <th class="px-8 py-6">ID</th>
+                                    <th class="px-8 py-6">Surveyor</th>
+                                    <th class="px-8 py-6">Survey</th>
+                                    <th class="px-8 py-6">Region</th>
+                                    <th class="px-8 py-6 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="approval-list" class="divide-y divide-slate-800/50">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Surveys View -->
+                <div id="surveys-view" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="modal-container" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-6 bg-slate-950/80 backdrop-blur-sm">
+        <div id="modal-content" class="w-full max-w-2xl glass rounded-[2.5rem] shadow-2xl overflow-hidden view-animate">
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api/v1';
+        let currentUser = null;
+        let token = localStorage.getItem('nov_token');
+
+        // Initial App State
+        async function init() {
+            lucide.createIcons();
+            if (token) {
+                const response = await apiFetch('/users/me');
+                if (response.success) {
+                    showApp();
+                } else {
+                    showAuth();
+                }
+            } else {
+                showAuth();
+            }
+        }
+
+        // Auth Logic
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            const response = await apiFetch('/auth/login', 'POST', data);
+            if (response.success) {
+                token = response.data.access_token;
+                localStorage.setItem('nov_token', token);
+                showToast('Welcome back!', 'success');
+                showApp();
+            } else {
+                showToast(response.error?.message || 'Authentication failed', 'error');
+            }
+        });
+
+        document.getElementById('logout-btn').onclick = () => {
+            localStorage.removeItem('nov_token');
+            token = null;
+            showAuth();
+        };
+
+        // View Changer
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.onclick = async () => {
+                const view = item.dataset.view;
+                switchView(view);
+            }
+        });
+
+        function switchView(viewName) {
+            document.querySelectorAll('#view-container > div').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`${viewName}-view`)?.classList.remove('hidden');
+            
+            // Update UI
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('sidebar-item-active'));
+            document.querySelector(`[data-view="${viewName}"]`)?.classList.add('sidebar-item-active');
+            
+            const titleMap = {
+                dashboard: ['Dashboard', 'Real-time survey performance intelligence.'],
+                surveys: ['Survey Library', 'Manage and monitor all active survey instruments.'],
+                approvals: ['Quality Control', 'Verify and approve field submissions for accuracy.'],
+                users: ['User Management', 'Directory of surveyors, managers, and agencies.'],
+                settings: ['System Settings', 'Configure global application parameters and logic.']
+            };
+            
+            if (titleMap[viewName]) {
+                document.getElementById('view-title').innerText = titleMap[viewName][0];
+                document.getElementById('view-subtitle').innerText = titleMap[viewName][1];
+            }
+
+            // Load View Data
+            if (viewName === 'dashboard') loadDashboardData();
+            if (viewName === 'approvals') loadApprovalQueue();
+            if (viewName === 'surveys') loadSurveyLibrary();
+        }
+
+        // Data Loaders
+        async function loadDashboardData() {
+            const data = await apiFetch('/analytics/dashboard');
+            if (data.success) {
+                const stats = data.data;
+                document.getElementById('stat-total').innerText = stats.total_responses;
+                document.getElementById('stat-approved').innerText = stats.approved_count || 0;
+                document.getElementById('stat-pending').innerText = stats.pending_count || 0;
+                document.getElementById('stat-completion').innerText = (stats.completion_rate || 0) + '%';
+                renderVelocityChart();
+                renderRegionChart();
+            }
+        }
+
+        async function loadApprovalQueue() {
+            const list = document.getElementById('approval-list');
+            list.innerHTML = `<tr><td colspan="5" class="p-20 text-center"><div class="shimmer h-10 w-full rounded-2xl"></div></td></tr>`;
+            
+            const data = await apiFetch('/approvals/pending');
+            if (data.success) {
+                const pendings = data.data;
+                document.getElementById('pending-badge').innerText = pendings.length;
+                document.getElementById('pending-badge').classList.toggle('hidden', pendings.length === 0);
+                
+                list.innerHTML = pendings.map(p => `
+                    <tr class="hover:bg-slate-900/30 transition-colors">
+                        <td class="px-8 py-6 font-mono text-sm text-cyan-500">${p.id.substring(0,8)}</td>
+                        <td class="px-8 py-6">
+                            <div class="font-bold">${p.user?.name || 'Unknown'}</div>
+                            <div class="text-[10px] text-slate-500 font-bold uppercase">${p.user?.role?.role_name || 'surveyor'}</div>
+                        </td>
+                        <td class="px-8 py-6 font-medium text-slate-200">${p.survey_title}</td>
+                        <td class="px-8 py-6 text-slate-400 font-medium">${p.region_name || 'N/A'}</td>
+                        <td class="px-8 py-6 text-right space-x-2">
+                            <button onclick="viewDetails('${p.id}')" class="p-2 glass rounded-xl hover:text-cyan-400 transition-colors"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                            <button onclick="approveResponse('${p.id}')" class="p-2 glass rounded-xl hover:text-emerald-400 transition-colors"><i data-lucide="check" class="w-4 h-4"></i></button>
+                            <button onclick="rejectResponse('${p.id}')" class="p-2 glass rounded-xl hover:text-rose-400 transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                lucide.createIcons();
+            }
+        }
+
+        async function loadSurveyLibrary() {
+            const grid = document.getElementById('surveys-view');
+            const data = await apiFetch('/surveys');
+            if (data.success) {
+                grid.innerHTML = data.data.map(s => `
+                    <div class="glass p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all group">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-12 h-12 bg-slate-900 rounded-2xl flex items-center justify-center text-cyan-400">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 bg-cyan-500/10 text-cyan-500 text-[10px] font-bold rounded-full border border-cyan-500/20 uppercase">${s.status}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">${s.title}</h3>
+                        <p class="text-slate-500 text-sm line-clamp-2">${s.description}</p>
+                        <div class="mt-8 pt-6 border-t border-slate-800/50 flex items-center justify-between">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-800 border-2 border-slate-900 flex items-center justify-center text-[10px] font-bold">+5</div>
+                            </div>
+                            <button class="text-xs font-bold text-cyan-500 hover:text-cyan-400 transition-colors">Manage Survey</button>
+                        </div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+        }
+
+        // Helpers
+        async function apiFetch(endpoint, method = 'GET', body = null) {
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            if (token) options.headers['Authorization'] = `Bearer ${token}`;
+            if (body) options.body = JSON.stringify(body);
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, options);
+                return await response.json();
+            } catch (err) {
+                return { success: false, error: { message: 'Connection Error' } };
+            }
+        }
+
+        function showApp() {
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('app-section').classList.remove('hidden');
+            switchView('dashboard');
+        }
+
+        function showAuth() {
+            document.getElementById('app-section').classList.add('hidden');
+            document.getElementById('auth-section').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-emerald-500' : type === 'error' ? 'bg-rose-500' : 'bg-cyan-500';
+            toast.className = `${bg} text-slate-950 font-bold px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce-in pointer-events-auto cursor-pointer`;
+            toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check' : 'alert-circle'}" class="w-5 h-5"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // Charts
+        function renderVelocityChart() {
+            const ctx = document.getElementById('velocity-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Submissions',
+                        data: [12, 19, 3, 5, 2, 3, 10],
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { border: { display: false }, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
+                        x: { border: { display: false }, grid: { display: false }, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
+
+        function renderRegionChart() {
+            const ctx = document.getElementById('region-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['North', 'South', 'East', 'West'],
+                    datasets: [{
+                        data: [45, 25, 15, 15],
+                        backgroundColor: ['#06b6d4', '#10b981', '#6366f1', '#f59e0b'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '80%',
+                    plugins: { legend: { position: 'bottom', labels: { color: '#64748b', padding: 20, usePointStyle: true, font: { size: 10 } } } }
+                }
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>

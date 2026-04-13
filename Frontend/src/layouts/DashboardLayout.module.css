@@ -1,0 +1,24 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebarClosed .mainContent {
+  margin-left: 0;
+}
+
+.pageContainer {
+  padding: 2rem;
+  flex: 1;
+  overflow-y: auto;
+}

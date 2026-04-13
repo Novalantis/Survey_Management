@@ -1,0 +1,501 @@
+.container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+  color: #0f172a;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.titleArea h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.5px;
+}
+
+.titleArea p {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.liveIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f8fafc;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0f172a;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  background-color: #f59e0b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(245, 158, 11, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 4px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* Slight box shadow for depth as in previous designs, actually the mock is very flat maybe no shadow */
+}
+
+/* Looking at the reference image, the cards have no shadow and a subtle background or border if any. Wait, the main background seems to be #f1f5f9 or white, and the cards are slightly off-white or white. Let's use slight off-white for the page and white for the card. */
+.container {
+  background-color: #fafaf9; /* Adjust if needed */
+}
+
+.card {
+  background: #ffffff;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.cardHeader h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  margin: 0;
+}
+
+.cardActions {
+  display: flex;
+  gap: 1rem;
+  color: #64748b;
+}
+
+.cardActions svg {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.cardActions svg:hover {
+  color: #0f172a;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.fleetTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fleetTable th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #64748b;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fleetTable td {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.fleetTable tr:last-child td {
+  border-bottom: none;
+}
+
+.textRight {
+  text-align: right !important;
+}
+
+.surveyorInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.surveyorDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.surveyorName {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.surveyorId {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.active {
+  background-color: #fed7aa;
+  color: #9a3412;
+}
+
+.statusDotActive {
+  width: 6px;
+  height: 6px;
+  background-color: #ea580c;
+  border-radius: 50%;
+}
+
+.inactive {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.alert {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+
+.statusDotAlert {
+  width: 6px;
+  height: 6px;
+  background-color: #dc2626;
+  border-radius: 50%;
+}
+
+.regionText {
+  color: #475569;
+  font-weight: 500;
+}
+
+.submissionsCount {
+  text-align: right;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.kpiCard {
+  padding: 1.5rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kpiLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.kpiValueArea {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.kpiValue {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.blueCard {
+  background-color: #0f172a;
+  color: white;
+}
+
+.blueCard .kpiLabel {
+  color: #94a3b8;
+}
+
+.kpiTrend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.grayCard {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.grayCard .kpiLabel {
+  color: #64748b;
+}
+
+.kpiStatusText {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.whiteCard {
+  background-color: white;
+  color: #0f172a;
+}
+
+.whiteCard .kpiLabel {
+  color: #64748b;
+}
+
+.kpiAlertText {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+
+/* Right Column */
+.logCard {
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 4px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.logHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.logHeader h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #0f172a;
+  margin: 0;
+}
+
+.recordingDot {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444;
+  border-radius: 50%;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  flex-grow: 1;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 0;
+  width: 2px;
+  background-color: #e2e8f0;
+  z-index: 0;
+}
+
+.timelineItem {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.timelineIcon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #f8fafc;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.timelineContent {
+  flex-grow: 1;
+}
+
+.timelineMeta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.timelineTitle {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.timelineAttachment {
+  display: flex;
+  gap: 1rem;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 4px;
+  align-items: center;
+}
+
+.fileThumbnail {
+  width: 32px;
+  height: 32px;
+  background-color: #0f172a;
+  border-radius: 2px;
+}
+
+.fileDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.fileName {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.fileHash {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  font-family: monospace;
+  margin-top: 0.2rem;
+}
+
+.timelineSubtext {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.errorBadge {
+  display: inline-block;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.reportBtn {
+  margin-top: 2rem;
+  width: 100%;
+  padding: 1.25rem;
+  background-color: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reportBtn:hover {
+  background-color: #1e293b;
+}
+
+.floatingActionBtn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 56px;
+  height: 56px;
+  background-color: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+  transition: transform 0.2s;
+}
+
+.floatingActionBtn:hover {
+  transform: scale(1.05);
+}
