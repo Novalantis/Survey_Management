@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Test/cache folders
+.pytest_cache/
+
+# Flutter build folders
+build/
+.dart_tool/
+
+# IDE folders
+.idea/
+.vscode/
+
+# Logs
+*.log
+debug_log.txt
+out.json
+scratch/
+
+# OS files
+Thumbs.db
+.DS_Store
