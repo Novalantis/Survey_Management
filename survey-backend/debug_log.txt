@@ -1,0 +1,2 @@
+[2026-04-13 11:26:19.730462] Hashing password. Original length: 10
+[2026-04-13 11:26:19.741183] After SHA256 length: 64
